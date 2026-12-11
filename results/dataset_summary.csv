@@ -1,0 +1,4 @@
+split,patients,total_slices,tumor_slices,non_tumor_slices
+train,105,16275,6829,9446
+validation,22,3410,1372,2038
+test,23,3565,1518,2047

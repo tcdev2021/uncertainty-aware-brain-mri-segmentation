@@ -1,0 +1,21 @@
+{
+    "random_seed": 42,
+    "model_seeds": [
+        42,
+        123,
+        2026
+    ],
+    "image_size": 128,
+    "batch_size": 16,
+    "segmentation_threshold": 0.5,
+    "mc_dropout_passes": 25,
+    "ensemble_models": 3,
+    "calibration_bins": 15,
+    "gradcam_threshold": 0.5,
+    "pixel_removal_fraction": 0.2,
+    "random_removal_trials": 5,
+    "device": "cuda",
+    "pytorch_version": "2.14.1+cu130",
+    "python_version": "3.13.18",
+    "gpu": "Tesla T4"
+}

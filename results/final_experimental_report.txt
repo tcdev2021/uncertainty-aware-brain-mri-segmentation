@@ -1,0 +1,58 @@
+UNCERTAINTY-AWARE AND INTERPRETABLE DEEP LEARNING
+FOR BRAIN MRI SEGMENTATION
+
+Developer: Tapas Dev Rahul
+
+DATASET SUMMARY
+            patients  total_slices  tumor_slices  non_tumor_slices
+split                                                             
+train            105         16275          6829              9446
+validation        22          3410          1372              2038
+test              23          3565          1518              2047
+
+TRAINING SUMMARY
+        model  seed  best_val_dice  epochs_completed  training_time_seconds
+  unet_seed42    42       0.851907                11             315.820310
+ unet_seed123   123       0.866324                25             709.024607
+unet_seed2026  2026       0.848713                12             351.874980
+
+FINAL EXPERIMENTAL RESULTS
+             method  test_patients  dice_mean  dice_std  dice_valid_patients  iou_mean  iou_std  iou_valid_patients  precision_mean  precision_std  precision_valid_patients  recall_mean  recall_std  recall_valid_patients  inference_time_seconds  time_per_slice_ms  relative_inference_time  ece_mean  ece_std  brier_score_mean  brier_score_std  mean_entropy_mean  mean_entropy_std  mean_variance_mean  mean_variance_std  entropy_auroc  entropy_average_precision  variance_auroc  variance_average_precision
+Deterministic U-Net             23   0.871565  0.064831                   23  0.777594 0.095396                  23        0.833667       0.094738                        23     0.922646    0.068046                     23                3.883062           1.089218                 1.000000  0.013751 0.009342          0.015070         0.009891           0.008927          0.004318                 NaN                NaN       0.970490                   0.369352             NaN                         NaN
+         MC Dropout             23   0.871833  0.064740                   23  0.778006 0.095349                  23        0.834498       0.094446                        23     0.922202    0.068447                     23               73.975650          20.750533                19.050855  0.013074 0.008912          0.014725         0.009624           0.010230          0.005243            0.000406           0.000337       0.971017                   0.366914        0.971439                    0.349688
+      Deep Ensemble             23   0.890295  0.049536                   23  0.805650 0.078997                  23        0.876044       0.066202                        23     0.911690    0.076516                     23                9.878678           2.771018                 2.544043  0.008724 0.006366          0.011747         0.008018           0.014877          0.008541            0.002116           0.001655       0.973775                   0.345087        0.971838                    0.301561
+
+INTERPRETABILITY RESULTS
+                                     mean       std  count
+metric                                                    
+localization_dice                0.740616  0.127685   23.0
+localization_iou                 0.602430  0.148913   23.0
+pointing_game                    0.956522  0.208514   23.0
+energy_inside_tumor              0.953130  0.041755   23.0
+important_pixel_confidence_drop  0.972594  0.033667   23.0
+random_pixel_confidence_drop     0.271897  0.214761   23.0
+faithfulness_difference          0.700697  0.222213   23.0
+
+OBSERVED FINDINGS
+- Highest Dice: Deep Ensemble (0.890295)
+- Highest IoU: Deep Ensemble (0.805650)
+- Lowest ECE: Deep Ensemble (0.008724)
+- Lowest Brier Score: Deep Ensemble (0.011747)
+- Highest Entropy AUROC: Deep Ensemble (0.973775)
+- Highest Entropy Average Precision: Deterministic U-Net (0.369352)
+- Highest Variance AUROC: Deep Ensemble (0.971838)
+- Fastest Inference: Deterministic U-Net (1.089218)
+- Mean Grad-CAM versus random removal difference: 0.700697
+
+EXPERIMENTAL LIMITATIONS
+- Evaluation uses a single dataset and patient-level split.
+- Only 150 patients were selected from the available dataset.
+- MRI slices were resized to 128 x 128 pixels.
+- Segmentation was performed using a two-dimensional U-Net.
+- Monte Carlo Dropout uses 25 stochastic forward passes.
+- Deep Ensemble consists of three independently trained models.
+- Calibration uses an approximate brain foreground region.
+- Grad-CAM evaluation uses one largest-tumor slice per patient.
+- Pixel removal may introduce artificial input patterns.
+- No external clinical validation was performed.
+- Observed differences do not establish statistical significance.

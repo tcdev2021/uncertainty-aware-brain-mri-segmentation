@@ -1,0 +1,4 @@
+case,patient_id,slice_index,mean_activation,maximum_activation,predicted_tumor_pixels,ground_truth_tumor_pixels
+1,BraTS20_Training_223,90,0.04383325204253197,0.999991774559021,1151,1037
+2,BraTS20_Training_011,84,0.014769136905670166,0.9999895691871643,430,392
+3,BraTS20_Training_250,52,0.02319575846195221,0.9999909996986389,759,627
